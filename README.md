@@ -51,6 +51,9 @@ npm install
 npm run dev
 ```
 The frontend will run at `http://localhost:3000`.
+This is the preview of the frontend
+<img width="801" height="552" alt="1" src="https://github.com/user-attachments/assets/e9912d06-02f4-4660-8afd-13543298a6f0" />
+
 
 ## Vercel Deployment & Demo Day Setup
 
