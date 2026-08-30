@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════
+   THEME SYSTEM
+   Three selectable themes — light, dark, custom — driven by a
+   `data-theme` attribute on <html>, set by ThemeProvider
+   (src/lib/theme.tsx). "custom" additionally reads a user-picked
+   accent color and light/dark base from CSS custom properties set
+   inline by the provider.
+═══════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="light"] {
+  --background: #eaf6ff;
+  --foreground: #1e293b;
+  --surface: #ffffff;
+  --surface-secondary: #f0f4f8;
+  --border-color: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+}
+
+[data-theme="dark"] {
+  --background: #030712;
+  --foreground: #e2e8f0;
+  --surface: #0f172a;
+  --surface-secondary: #111827;
+  --border-color: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-foreground: #030712;
+}
+
+/* Custom theme: base palette matches light/dark depending on
+   --custom-base, but --accent is user-selectable (set inline by
+   ThemeToggle) and cascades through every element below. */
+[data-theme="custom"] {
+  --background: var(--custom-bg, #eaf6ff);
+  --foreground: var(--custom-fg, #1e293b);
+  --surface: var(--custom-surface, #ffffff);
+  --surface-secondary: var(--custom-surface-secondary, #f0f4f8);
+  --border-color: var(--custom-border, #e2e8f0);
+  --text-primary: var(--custom-fg, #1e293b);
+  --text-secondary: var(--custom-text-secondary, #64748b);
+  --text-muted: var(--custom-text-muted, #94a3b8);
+  --accent: var(--custom-accent, #7c3aed);
+  --accent-foreground: var(--custom-accent-foreground, #ffffff);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-border-color: var(--border-color);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: var(--background);
+  transition: background 0.2s ease;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SHIP VISUALIZATION ANIMATIONS
+   All keyframes are referenced by inline style `animation:` props
+   in ShipView layer components.
+═══════════════════════════════════════════════════════════════════ */
+
+/**
+ * waveScroll — translates the wave path horizontally to simulate water motion.
+ * The animation value matches one full wavelength (35% of 1200px = 420px).
+ * The SVG path is built wide enough that the seam is invisible.
+ */
+@keyframes waveScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-300px);
+  }
+}
+
+/**
+ * spikeGlow — pulses opacity for anomaly spike warning effect.
+ */
+@keyframes spikeGlow {
+  0%, 100% {
+    opacity: 0.88;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(1.4);
+  }
+}
+
+/**
+ * lightningFlicker — irregular flash for storm cloud lightning bolt.
+ */
+@keyframes lightningFlicker {
+  0%, 90%, 100% {
+    opacity: 0;
+  }
+  91%, 93% {
+    opacity: 0.9;
+  }
+  92% {
+    opacity: 0.2;
+  }
+}
+
+/**
+ * lighthousePulse — gentle glow pulse for island lighthouse beacons.
+ */
+@keyframes lighthousePulse {
+  0%, 100% {
+    opacity: 0.9;
+    r: 3;
+  }
+  50% {
+    opacity: 0.4;
+    r: 5;
+  }
+}
+
+/**
+ * fadeInOut — captain speech bubble entrance and exit.
+ */
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/**
+ * captainWheelSpin — applied to the captain group when reacting to a new
+ * recommendation. The entire ship-body group gets this class temporarily.
+ */
+@keyframes captainWheelSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.captain-reacting {
+  animation: captainWheelSpin 0.7s ease-in-out;
+  transform-origin: center center;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PHASE 4: DEMO RIPPLE & SKELETON LOADERS
+   ═══════════════════════════════════════════════════════════════════ */
+
+@keyframes ripplePulse {
+  0% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3) drop-shadow(0 0 10px rgba(59, 130, 246, 0.8));
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.ripple-active {
+  animation: ripplePulse 1.2s ease-in-out;
+}
+
+@keyframes skeletonPulse {
+  0%, 100% {
+    background-color: rgba(226, 232, 240, 0.04);
+  }
+  50% {
+    background-color: rgba(226, 232, 240, 0.12);
+  }
+}
+
+.skeleton-loader {
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Smooth transition styles for SVG visual components */
+svg path, svg rect, svg circle, svg g, svg line {
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+              fill 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+

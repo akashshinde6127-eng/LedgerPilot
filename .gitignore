@@ -1,0 +1,35 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+.vercel/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Documentation & IDE Plans
+*.md
+!README.md
+!frontend/README.md
+
+# Large Datasets
+TableClassifierQuaterlyWithNotes/
+
+# Runtime file uploads (backend onboarding)
+backend/uploads/
